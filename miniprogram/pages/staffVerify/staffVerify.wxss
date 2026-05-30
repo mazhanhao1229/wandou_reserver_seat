@@ -1,0 +1,149 @@
+.page-container {
+  min-height: 100vh;
+  background: #FFF8F0;
+}
+
+.login-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 160rpx 48rpx 0;
+}
+
+.login-title {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #4A3728;
+  margin-bottom: 12rpx;
+}
+
+.login-subtitle {
+  font-size: 26rpx;
+  color: #8B7E74;
+  margin-bottom: 48rpx;
+}
+
+.login-input {
+  width: 100%;
+  height: 88rpx;
+  text-align: center;
+  border: 2rpx solid #E8DDD0;
+  border-radius: 16rpx;
+  font-size: 36rpx;
+  letter-spacing: 12rpx;
+  margin-bottom: 32rpx;
+  background: #FFFFFF;
+}
+
+.btn-login {
+  width: 100%;
+  height: 88rpx;
+  background: linear-gradient(135deg, #FF8C94, #E8757D);
+  color: #FFFFFF;
+  font-size: 30rpx;
+  font-weight: 600;
+  border-radius: 48rpx;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-login::after {
+  border: none;
+}
+
+.page-header {
+  padding: 24rpx 24rpx 0;
+}
+
+.page-title {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #4A3728;
+}
+
+.date-bar {
+  padding: 20rpx 24rpx;
+  white-space: nowrap;
+}
+
+.date-item {
+  display: inline-block;
+  padding: 12rpx 24rpx;
+  margin-right: 12rpx;
+  border-radius: 24rpx;
+  font-size: 26rpx;
+  color: #8B7E74;
+  background: #FFFFFF;
+  border: 2rpx solid #E8DDD0;
+}
+
+.date-item--active {
+  color: #FFFFFF;
+  background: linear-gradient(135deg, #FF8C94, #E8757D);
+  border-color: transparent;
+}
+
+.state-tip {
+  padding: 120rpx 0;
+  text-align: center;
+  font-size: 28rpx;
+  color: #8B7E74;
+}
+
+.list {
+  padding: 0 24rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.card {
+  background: #FFFFFF;
+  border-radius: 20rpx;
+  padding: 24rpx;
+  box-shadow: 0 2rpx 12rpx rgba(74, 55, 40, 0.06);
+}
+
+.card-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-seat {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #4A3728;
+}
+
+.card-status {
+  font-size: 24rpx;
+  padding: 6rpx 16rpx;
+  border-radius: 16rpx;
+  background: #FFF0E6;
+  color: #FF8C42;
+}
+
+.card-meta {
+  margin-top: 12rpx;
+  font-size: 26rpx;
+  color: #8B7E74;
+}
+
+.card-actions {
+  margin-top: 20rpx;
+  padding-top: 20rpx;
+  border-top: 1rpx solid #F5F0EB;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.btn-verify {
+  font-size: 26rpx;
+  padding: 12rpx 32rpx;
+  color: #FFFFFF;
+  background: linear-gradient(135deg, #FF8C42, #FF6D1F);
+  border-radius: 32rpx;
+}

@@ -1,0 +1,45 @@
+<view class="page-container">
+  <view class="page-header">
+    <text class="page-title">订单记录</text>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading-tip">
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <block wx:elif="{{orders.length > 0}}">
+    <view
+      wx:for="{{orders}}"
+      wx:key="id"
+      class="order-item"
+      bindtap="viewOrderDetail"
+      data-order-id="{{item.id}}"
+    >
+      <view class="order-header">
+        <text class="order-id">{{item.id}}</text>
+        <text class="order-status" style="color: {{item.status === '已取消' ? '#999' : (item.status === '待使用' ? '#FF8C42' : '#52C41A')}};">{{item.status}}</text>
+      </view>
+      <view class="order-content">
+        <view class="order-seats">
+          <text wx:for="{{item.seats}}" wx:key="seatId" wx:for-item="s" class="order-seat">{{s.seatName}}（{{s.seatId}}）¥{{s.amount}}</text>
+        </view>
+        <text class="order-time">时间：{{item.date}} {{item.time}}</text>
+        <text wx:if="{{item.phone}}" class="order-phone">手机：{{item.phone.slice(0,3)}}****{{item.phone.slice(7)}}</text>
+        <view class="order-tags">
+          <text class="otag otag-{{item.payType}}">{{item.payType === 'wechat' ? '微信支付' : item.payType === 'groupon' ? '团购核销' : ''}}</text>
+          <text wx:if="{{item.verifyStatus && item.verifyStatus !== '无需核销'}}" class="otag otag-verify-{{item.verifyStatus === '待核销' ? 'pending' : 'done'}}">{{item.verifyStatus}}</text>
+        </view>
+        <text class="order-amount">合计 ¥{{item.totalAmount}}</text>
+      </view>
+      <view wx:if="{{item.canCancel}}" class="order-actions">
+        <view class="btn-cancel" catchtap="cancelOrder" data-order-id="{{item.id}}">取消订单</view>
+      </view>
+    </view>
+  </block>
+
+  <view wx:else class="empty-tip">
+    <text class="empty-icon">📋</text>
+    <text class="empty-text">暂无订单记录</text>
+    <text class="empty-sub">预约后订单将显示在这里</text>
+  </view>
+</view>

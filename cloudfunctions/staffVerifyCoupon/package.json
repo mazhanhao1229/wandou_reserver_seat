@@ -1,0 +1,9 @@
+{
+  "name": "staffVerifyCoupon",
+  "version": "1.0.0",
+  "description": "商家确认核销团购券",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

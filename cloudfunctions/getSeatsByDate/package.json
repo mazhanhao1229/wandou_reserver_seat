@@ -1,0 +1,9 @@
+{
+  "name": "getSeatsByDate",
+  "version": "1.0.0",
+  "description": "根据日期查询座位占用状态",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

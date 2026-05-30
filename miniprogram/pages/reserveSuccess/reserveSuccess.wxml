@@ -1,0 +1,32 @@
+<view class="page-container">
+  <view class="success-icon">✓</view>
+  <text class="success-title">预约成功</text>
+
+  <view class="detail-card">
+    <view class="detail-row">
+      <text class="detail-label">订单编号</text>
+      <text class="detail-value">{{reservationId}}</text>
+    </view>
+    <view class="detail-row">
+      <text class="detail-label">日期</text>
+      <text class="detail-value">{{date}}</text>
+    </view>
+    <view class="detail-row">
+      <text class="detail-label">座位</text>
+      <text class="detail-value">{{seatName}}</text>
+    </view>
+    <view class="detail-row">
+      <text class="detail-label">支付方式</text>
+      <text class="tag tag-{{payType}}">{{payType === 'wechat' ? '微信支付' : '团购核销'}}</text>
+    </view>
+  </view>
+
+  <view wx:if="{{payType === 'groupon'}}" class="notice-bar">
+    <text class="notice-text">团购券已提交，请等待商家核销</text>
+  </view>
+
+  <view class="action-buttons">
+    <button class="btn-primary" bindtap="goToOrders">查看我的预约</button>
+    <button class="btn-secondary" bindtap="goToHome">返回首页</button>
+  </view>
+</view>

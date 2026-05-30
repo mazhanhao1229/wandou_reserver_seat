@@ -1,0 +1,9 @@
+{
+  "name": "getAllReservations",
+  "version": "1.0.0",
+  "description": "获取所有用户预约记录（商家模式）",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

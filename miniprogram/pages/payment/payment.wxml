@@ -1,0 +1,59 @@
+<view class="page-container">
+  <view class="page-header">
+    <text class="page-title">订单确认</text>
+  </view>
+
+  <view class="order-card">
+    <view class="card-header">
+      <text class="card-title">预约信息</text>
+    </view>
+
+    <view class="order-item">
+      <view class="order-item__left">
+        <view class="icon-seat"></view>
+        <text class="order-item__label">已选座位</text>
+      </view>
+      <text class="order-item__value">{{seatName}}（{{seatId}}）</text>
+    </view>
+
+    <view class="order-item">
+      <view class="order-item__left">
+        <view class="icon-time"></view>
+        <text class="order-item__label">预约时间</text>
+      </view>
+      <text class="order-item__value">{{date}} {{time}}</text>
+    </view>
+
+    <view class="order-item order-item--total">
+      <text class="order-item__label">待支付费用</text>
+      <view class="order-item__price">
+        <text class="price-symbol">¥</text>
+        <text class="price-value">{{amount}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="payment-tips">
+    <view class="tip-item">
+      <text class="tip-icon">✓</text>
+      <text class="tip-text">预约成功后座位保留30分钟</text>
+    </view>
+    <view class="tip-item">
+      <text class="tip-icon">✓</text>
+      <text class="tip-text">支持微信支付、支付宝等多种方式</text>
+    </view>
+  </view>
+</view>
+
+<view class="bottom-bar">
+  <view class="total-info">
+    <text class="total-label">合计：</text>
+    <view class="total-price">
+      <text class="price-symbol">¥</text>
+      <text class="price-value">{{amount}}</text>
+    </view>
+  </view>
+  <button class="btn-pay" bindtap="confirmPayment" disabled="{{isPaying}}">
+    {{isPaying ? '支付中...' : '确认支付'}}
+  </button>
+</view>

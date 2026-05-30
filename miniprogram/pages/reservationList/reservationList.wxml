@@ -1,0 +1,81 @@
+<view class="page-container">
+  <view class="page-header">
+    <text class="page-title">预约记录管理</text>
+    <text class="page-count">共 {{filteredList.length}} 条</text>
+  </view>
+
+  <scroll-view class="date-bar" scroll-x="true">
+    <view
+      wx:for="{{dateList}}"
+      wx:key="value"
+      class="date-tag {{item.value === filterDate ? 'date-tag--active' : ''}}"
+      bindtap="selectDate"
+      data-date="{{item.value}}"
+    >{{item.label}}</view>
+  </scroll-view>
+
+  <view class="filter-bar">
+    <view
+      class="filter-tag {{filterStatus === '' ? 'filter-tag--active' : ''}}"
+      bindtap="setFilter"
+      data-status=""
+    >全部</view>
+    <view
+      class="filter-tag {{filterStatus === '已预约' ? 'filter-tag--active' : ''}}"
+      bindtap="setFilter"
+      data-status="已预约"
+    >待使用</view>
+    <view
+      class="filter-tag {{filterStatus === '待核销' ? 'filter-tag--active' : ''}}"
+      bindtap="setFilter"
+      data-status="待核销"
+    >待核销</view>
+    <view
+      class="filter-tag {{filterStatus === '已完成' ? 'filter-tag--active' : ''}}"
+      bindtap="setFilter"
+      data-status="已完成"
+    >已完成</view>
+    <view
+      class="filter-tag {{filterStatus === '已取消' ? 'filter-tag--active' : ''}}"
+      bindtap="setFilter"
+      data-status="已取消"
+    >已取消</view>
+  </view>
+
+  <view wx:if="{{loading}}" class="state-tip">加载中...</view>
+
+  <view wx:elif="{{filteredList.length === 0}}" class="state-tip">
+    <text class="state-text">暂无记录</text>
+  </view>
+
+  <view wx:else class="list">
+    <view wx:for="{{filteredList}}" wx:key="reservationId" class="card">
+      <view class="card-row">
+        <text class="card-seat">{{item.seatNames}}</text>
+        <text class="card-status status-{{item.status === '已预约' ? 'reserved' : item.status === '已完成' ? 'done' : 'cancelled'}}">{{item.statusText}}</text>
+      </view>
+      <view class="card-row card-meta">
+        <text class="card-date">📅 {{item.dateStr}}</text>
+        <text class="card-time">🕐 {{item.timeStr}}</text>
+      </view>
+      <view wx:if="{{item.phone}}" class="card-row card-meta">
+        <text class="card-phone" bindtap="callCustomer" data-phone="{{item.phone}}">📞 {{item.phone}}</text>
+      </view>
+      <view wx:if="{{item.payType === 'groupon' && item.couponCode}}" class="coupon-row">
+        <text class="coupon-label">🎫 {{item.couponCode}}</text>
+        <view class="btn-copy" bindtap="copyCouponCode" data-code="{{item.couponCode}}">复制</view>
+      </view>
+      <view class="card-row card-meta">
+        <text class="card-user">👤 {{item.userId}}</text>
+        <view class="card-right">
+          <text wx:if="{{item.verifyStatus && item.verifyStatus !== '无需核销'}}" class="verify-tag verify-{{item.verifyStatus === '待核销' ? 'pending' : 'done'}}">{{item.verifyStatus}}</text>
+          <text class="card-amount">¥{{item.totalAmount}}</text>
+        </view>
+      </view>
+      <view wx:if="{{item.status === '已预约'}}" class="card-actions">
+        <view wx:if="{{item.payType === 'groupon' && item.verifyStatus === '待核销'}}" class="btn-verify" bindtap="verifyCoupon" data-id="{{item.reservationId}}">核销</view>
+        <view class="btn-cancel" bindtap="cancelByMerchant" data-id="{{item.reservationId}}">取消此预约</view>
+      </view>
+    </view>
+  </view>
+</view>

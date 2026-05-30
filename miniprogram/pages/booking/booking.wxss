@@ -1,0 +1,518 @@
+.page-container {
+  padding: 40rpx 32rpx;
+  padding-bottom: 320rpx;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #FFF8F0 0%, #FFFFFF 100%);
+}
+
+.page-header {
+  text-align: center;
+  margin-bottom: 40rpx;
+}
+
+.page-title {
+  display: block;
+  font-size: 44rpx;
+  font-weight: 700;
+  color: #4A3728;
+  margin-bottom: 16rpx;
+}
+
+.page-subtitle {
+  font-size: 28rpx;
+  color: #8B7E74;
+}
+
+.section-title {
+  display: block;
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #4A3728;
+  margin-bottom: 12rpx;
+}
+
+.section-subtitle {
+  display: block;
+  font-size: 24rpx;
+  color: #8B7E74;
+  margin-bottom: 24rpx;
+}
+
+.calendar-section {
+  margin-bottom: 40rpx;
+}
+
+.calendar-scroll {
+  width: 100%;
+  white-space: nowrap;
+}
+
+.calendar-list {
+  display: inline-flex;
+  gap: 20rpx;
+}
+
+.calendar-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 140rpx;
+  height: 140rpx;
+  background: #FFFFFF;
+  border-radius: 20rpx;
+  box-shadow: 0 4rpx 16rpx rgba(74, 55, 40, 0.08);
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+
+.calendar-item--active {
+  background: linear-gradient(135deg, #FF8C94 0%, #E8757D 100%);
+  box-shadow: 0 8rpx 24rpx rgba(255, 140, 148, 0.35);
+}
+
+.calendar-item--active .calendar-item__week,
+.calendar-item--active .calendar-item__day,
+.calendar-item--active .calendar-item__month {
+  color: #FFFFFF;
+}
+
+.calendar-item__week {
+  font-size: 24rpx;
+  color: #8B7E74;
+  margin-bottom: 8rpx;
+}
+
+.calendar-item__day {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #4A3728;
+  line-height: 1.2;
+}
+
+.calendar-item__month {
+  font-size: 22rpx;
+  color: #8B7E74;
+  margin-top: 4rpx;
+}
+
+.seats-section {
+  margin-top: 20rpx;
+}
+
+.room-container {
+  position: relative;
+  width: 710rpx;
+  height: 1000rpx;
+  margin: 0 auto;
+  background-color: #FFFAF5;
+  border: 4rpx solid #E8DDD0;
+  border-radius: 24rpx;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.room-element {
+  position: absolute;
+  background-color: #FAFAFA;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18rpx;
+  color: #AAAAAA;
+  box-sizing: border-box;
+}
+
+.window {
+  width: 230rpx;
+  height: 20rpx;
+  border-radius: 4rpx;
+  background: linear-gradient(180deg, #D4EBFF 0%, #B8D4F8 100%);
+  border: 2rpx solid #A8D4F8;
+  color: #7AB8F5;
+  font-size: 16rpx;
+}
+
+.door {
+  width: 100rpx;
+  height: 80rpx;
+  border: 3rpx solid #8B7355;
+  background: linear-gradient(180deg, #D4C4B0 0%, #C4B4A0 100%);
+  border-radius: 8rpx 8rpx 0 0;
+  color: #8B7355;
+  font-size: 18rpx;
+}
+
+.sofa-group {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 280rpx;
+  height: 200rpx;
+}
+
+.sofa-v {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 80rpx;
+  height: 200rpx;
+  border-radius: 12rpx 12rpx 0 0;
+  background: linear-gradient(180deg, #F5E6D8 0%, #E8D4C4 100%);
+  border: 2rpx solid #D4C4B4;
+  color: #A89888;
+}
+
+.sofa-h {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 200rpx;
+  height: 80rpx;
+  border-radius: 12rpx 0 0 0;
+  background: linear-gradient(180deg, #F5E6D8 0%, #E8D4C4 100%);
+  border: 2rpx solid #D4C4B4;
+  color: #A89888;
+}
+
+.tangdou {
+  width: 90rpx;
+  height: 220rpx;
+  border-radius: 8rpx;
+  background: linear-gradient(180deg, #FFF0E8 0%, #FFE4D8 100%);
+  border: 2rpx solid #FFD4C4;
+  color: #D4A090;
+  font-size: 20rpx;
+}
+
+.tools {
+  width: 90rpx;
+  height: 120rpx;
+  border-radius: 8rpx;
+  background: linear-gradient(180deg, #F0F0F0 0%, #E0E0E0 100%);
+  border: 2rpx solid #D0D0D0;
+  color: #909090;
+}
+
+.shelves {
+  width: 90rpx;
+  height: 180rpx;
+  border-radius: 8rpx;
+  background: linear-gradient(180deg, #FFF8F0 0%, #FFF0E8 100%);
+  border: 2rpx solid #E8DDD0;
+  color: #C0B0A0;
+  font-size: 20rpx;
+}
+
+.table-item {
+  position: absolute;
+  background: linear-gradient(135deg, #D4B896 0%, #C4A886 100%);
+  border: 4rpx solid #A08060;
+  border-radius: 12rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6rpx 16rpx rgba(74, 55, 40, 0.2);
+  z-index: 5;
+}
+
+.table-item::before {
+  content: '';
+  position: absolute;
+  top: 8rpx;
+  left: 8rpx;
+  right: 8rpx;
+  bottom: 8rpx;
+  border: 2rpx dashed rgba(160, 128, 96, 0.3);
+  border-radius: 8rpx;
+}
+
+.table-name {
+  font-size: 24rpx;
+  color: #8B7355;
+  font-weight: 600;
+  z-index: 1;
+}
+
+.seat-item {
+  position: absolute;
+  width: 70rpx;
+  height: 90rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  transition: all 0.2s ease;
+  z-index: 10;
+}
+
+.seat-item--large {
+  width: 90rpx;
+  height: 110rpx;
+}
+
+.seat-item--large .seat-back {
+  width: 90rpx;
+  height: 60rpx;
+}
+
+.seat-item--large .seat-cushion {
+  width: 80rpx;
+  height: 24rpx;
+}
+
+.seat-item--large .seat-base {
+  width: 70rpx;
+  height: 10rpx;
+}
+
+.seat-item--large .seat-number {
+  font-size: 26rpx;
+}
+
+.seat-back {
+  width: 70rpx;
+  height: 50rpx;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F8F8F8 100%);
+  border: 3rpx solid #CCCCCC;
+  border-bottom: none;
+  border-radius: 16rpx 16rpx 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.seat-cushion {
+  width: 60rpx;
+  height: 20rpx;
+  background: linear-gradient(180deg, #F0E8E0 0%, #E8DDD5 100%);
+  border-left: 3rpx solid #CCCCCC;
+  border-right: 3rpx solid #CCCCCC;
+  transition: all 0.2s ease;
+}
+
+.seat-base {
+  width: 50rpx;
+  height: 8rpx;
+  background: linear-gradient(180deg, #D8D0C8 0%, #C8C0B8 100%);
+  border: 2rpx solid #BBBBBB;
+  border-radius: 0 0 6rpx 6rpx;
+  transition: all 0.2s ease;
+}
+
+.seat-number {
+  font-size: 22rpx;
+  font-weight: 700;
+  color: #4A3728;
+  line-height: 1;
+  margin-top: 2rpx;
+}
+
+.seat-item:active {
+  transform: scale(0.95);
+}
+
+.seat-item:active .seat-back {
+  transform: translateY(2rpx);
+}
+
+.seat-item:active .seat-cushion {
+  height: 16rpx;
+}
+
+.seat-item:active .seat-base {
+  height: 6rpx;
+}
+
+.seat-item--selected .seat-back {
+  background: linear-gradient(180deg, #FF9F4A 0%, #FF8C42 100%) !important;
+  border-color: #FF6B20 !important;
+  box-shadow: 0 4rpx 12rpx rgba(255, 107, 32, 0.3);
+}
+
+.seat-item--selected .seat-cushion {
+  background: linear-gradient(180deg, #FFE4CC 0%, #FFD4B0 100%);
+  border-color: #FF8C42;
+}
+
+.seat-item--selected .seat-base {
+  background: linear-gradient(180deg, #E8757D 0%, #D4656A 100%);
+  border-color: #C45560;
+}
+
+.seat-item--selected .seat-number {
+  color: #FFFFFF;
+}
+
+.seat-item--selected {
+  transform: scale(1.05);
+  z-index: 20;
+}
+
+.seat-item--occupied .seat-back {
+  background: linear-gradient(180deg, #E8E8E8 0%, #DCDCDC 100%);
+  border-color: #CCCCCC;
+}
+
+.seat-item--occupied .seat-cushion {
+  background: linear-gradient(180deg, #D8D8D8 0%, #D0D0D0 100%);
+  border-color: #CCCCCC;
+}
+
+.seat-item--occupied .seat-base {
+  background: linear-gradient(180deg, #C0C0C0 0%, #B0B0B0 100%);
+  border-color: #A0A0A0;
+}
+
+.seat-item--occupied .seat-number {
+  color: #AAAAAA;
+}
+
+.seat-item--occupied {
+  opacity: 0.7;
+}
+
+.seat-item--my-reservation .seat-back {
+  background: linear-gradient(180deg, #52C41A 0%, #45A015 100%) !important;
+  border-color: #389E0D !important;
+  box-shadow: 0 4rpx 12rpx rgba(82, 196, 26, 0.25);
+}
+
+.seat-item--my-reservation .seat-cushion {
+  background: linear-gradient(180deg, #D9F7BE 0%, #C4EDB0 100%);
+  border-color: #52C41A;
+}
+
+.seat-item--my-reservation .seat-base {
+  background: linear-gradient(180deg, #A0D878 0%, #8CC868 100%);
+  border-color: #73B840;
+}
+
+.seat-item--my-reservation .seat-number {
+  color: #FFFFFF;
+}
+
+.seat-item--modified .seat-back {
+  border: 3rpx dashed #FFB800 !important;
+  background: linear-gradient(180deg, #FFFBF0 0%, #FFF5E0 100%) !important;
+}
+
+.seat-item--modified .seat-cushion {
+  border-color: #FFB800;
+}
+
+.seat-item--modified .seat-base {
+  border-color: #FFB800;
+}
+
+.seat-item--modified .seat-number {
+  color: #FFB800;
+}
+
+.legend-section {
+  margin-top: 40rpx;
+  padding: 28rpx;
+  background: #FFFFFF;
+  border-radius: 20rpx;
+  box-shadow: 0 4rpx 16rpx rgba(74, 55, 40, 0.08);
+}
+
+.legend-list {
+  display: flex;
+  justify-content: center;
+  gap: 60rpx;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+}
+
+.legend-dot {
+  width: 28rpx;
+  height: 28rpx;
+  border-radius: 8rpx;
+  margin-right: 12rpx;
+}
+
+.legend-dot--available {
+  background: #FFFFFF;
+  border: 3rpx solid #CCCCCC;
+  box-shadow: 0 2rpx 8rpx rgba(74, 55, 40, 0.08);
+}
+
+.legend-dot--selected {
+  background: linear-gradient(135deg, #FF8C42 0%, #FF6B20 100%);
+  border: 3rpx solid #FF6B20;
+  box-shadow: 0 2rpx 8rpx rgba(255, 107, 32, 0.2);
+}
+
+.legend-dot--my-reservation {
+  background: linear-gradient(135deg, #52C41A 0%, #45A015 100%);
+  border: 3rpx solid #389E0D;
+  box-shadow: 0 2rpx 8rpx rgba(82, 196, 26, 0.2);
+}
+
+.legend-dot--occupied {
+  background: #F5F5F5;
+  border: 3rpx solid #DDDDDD;
+}
+
+.legend-dot--modified {
+  background: #FFFBF0;
+  border: 3rpx dashed #FFB800;
+}
+
+.legend-text {
+  font-size: 26rpx;
+  color: #666666;
+}
+
+.bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx 32rpx;
+  padding-bottom: calc(24rpx + env(safe-area-inset-bottom));
+  background: #FFFFFF;
+  box-shadow: 0 -4rpx 20rpx rgba(74, 55, 40, 0.08);
+}
+
+.selected-info {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.selected-info__label {
+  font-size: 26rpx;
+  color: #8B7E74;
+}
+
+.selected-info__value {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #FF8C42;
+  margin-left: 8rpx;
+}
+
+.btn-reserve {
+  background: linear-gradient(135deg, #FF8C94 0%, #E8757D 100%);
+  color: #FFFFFF;
+  font-size: 30rpx;
+  font-weight: 600;
+  border-radius: 44rpx;
+  padding: 24rpx 52rpx;
+  border: none;
+  box-shadow: 0 8rpx 24rpx rgba(255, 140, 148, 0.35);
+  transition: transform 0.2s ease;
+}
+
+.btn-reserve:active {
+  transform: scale(0.95);
+}

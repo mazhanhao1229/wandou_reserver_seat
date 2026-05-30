@@ -1,0 +1,93 @@
+<view class="page-container">
+  <view class="calendar-section">
+    <text class="section-title">选择日期</text>
+    <scroll-view class="calendar-scroll" scroll-x="true" scroll-with-animation="true">
+      <view class="calendar-list">
+        <view
+          wx:for="{{dateList}}"
+          wx:key="value"
+          wx:for-item="date"
+          class="calendar-item {{date.value === selectedDate ? 'calendar-item--active' : ''}}"
+          bindtap="selectDate"
+          data-date="{{date.value}}"
+        >
+          <text class="calendar-item__week">{{date.week}}</text>
+          <text class="calendar-item__day">{{date.day}}</text>
+          <text class="calendar-item__month">{{date.month}}</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="seats-section">
+    <text class="section-title">{{isMerchantMode ? '座位状态管理' : '选择座位'}}</text>
+    <text class="section-subtitle">A区:自习桌 · B区:普通桌</text>
+
+    <view class="room-container">
+      <view class="room-element window" style="top: 0; left: 200rpx;">窗户</view>
+      <view class="room-element door" style="bottom: 0; right: 200rpx;">门</view>
+
+      <view class="room-element sofa-v" style="left: 0; bottom: 0;">沙发</view>
+
+      <view class="room-element tangdou" style="top: 200rpx; right: 20rpx;">烫豆区</view>
+      <view class="room-element tools" style="top: 480rpx; right: 20rpx;">工具区</view>
+      <view class="room-element shelves" style="top: 660rpx; right: 20rpx;">拼豆架</view>
+
+      <view
+        wx:for="{{seats}}"
+        wx:key="id"
+        wx:for-item="seat"
+        style="left: {{seat.x}}; top: {{seat.y}};"
+        class="{{seat.cls}}"
+        bindtap="selectSeat"
+        data-seat="{{seat.id}}"
+      >
+        <view class="seat-back">
+          <text class="seat-number">{{seat.number}}</text>
+        </view>
+        <view class="seat-cushion"></view>
+        <view class="seat-base"></view>
+      </view>
+    </view>
+  </view>
+
+  <view class="legend-section">
+    <text class="section-title">座位状态</text>
+    <view class="legend-list">
+      <view class="legend-item">
+        <view class="legend-dot legend-dot--available"></view>
+        <text class="legend-text">可预约</text>
+      </view>
+      <view class="legend-item">
+        <view class="legend-dot legend-dot--selected"></view>
+        <text class="legend-text">已选中</text>
+      </view>
+      <view class="legend-item">
+        <view class="legend-dot legend-dot--my-reservation"></view>
+        <text class="legend-text">我的预约</text>
+      </view>
+      <view class="legend-item">
+        <view class="legend-dot legend-dot--occupied"></view>
+        <text class="legend-text">已占用</text>
+      </view>
+      <view class="legend-item" wx:if="{{isMerchantMode}}">
+        <view class="legend-dot legend-dot--modified"></view>
+        <text class="legend-text">已修改</text>
+      </view>
+    </view>
+  </view>
+</view>
+
+<view class="bottom-bar" wx:if="{{isMerchantMode || (selectedSeats.length > 0 && selectedDate)}}">
+  <view wx:if="{{!isMerchantMode}}" class="selected-info">
+    <text class="selected-info__label">已选：</text>
+    <text class="selected-info__value">{{selectedInfoText}}</text>
+  </view>
+  <view wx:if="{{isMerchantMode && modifiedSeats.length > 0}}" class="selected-info">
+    <text class="selected-info__label">已修改：</text>
+    <text class="selected-info__value">{{modifiedSeats.length}} 个座位</text>
+  </view>
+  <button class="btn-reserve" bindtap="{{isMerchantMode ? 'saveChanges' : 'goToPayment'}}">
+    {{isMerchantMode ? '保存修改' : '立即预约'}}
+  </button>
+</view>

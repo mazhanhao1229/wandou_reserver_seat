@@ -1,0 +1,84 @@
+<view class="page-container">
+  <view class="page-header">
+    <text class="page-title">订单确认</text>
+  </view>
+
+  <!-- 1. 订单信息卡片 -->
+  <view class="info-card">
+    <view class="card-header">
+      <text class="card-title">预约信息</text>
+    </view>
+    <view class="info-row">
+      <text class="info-label">日期</text>
+      <text class="info-value">{{date}}</text>
+    </view>
+    <view class="info-row">
+      <text class="info-label">座位（{{seatCount}}个）</text>
+      <text class="info-value">{{priceBreakdown}}</text>
+    </view>
+    <view class="info-row info-row--total">
+      <text class="info-label">合计</text>
+      <view class="price">
+        <text class="price-symbol">¥</text>
+        <text class="price-value">{{totalAmount}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 2. 联系电话 -->
+  <view class="info-card">
+    <view class="card-header">
+      <text class="card-title">联系电话</text>
+    </view>
+    <input
+      class="phone-input"
+      type="number"
+      maxlength="11"
+      placeholder="请输入手机号"
+      value="{{phone}}"
+      bindinput="onPhoneInput"
+    />
+    <text class="phone-tip">手机号仅用于商家联系，不会用于其他用途</text>
+  </view>
+
+  <!-- 3. 支付方式选择 -->
+  <view class="info-card">
+    <view class="card-header">
+      <text class="card-title">支付方式</text>
+    </view>
+    <radio-group bindchange="onPayTypeChange">
+      <label class="pay-option" wx:for="{{[{value:'wechat',label:'微信支付',icon:'💳'},{value:'groupon',label:'抖音团购券核销',icon:'🎫'}]}}" wx:key="value">
+        <view class="pay-option__left">
+          <text class="pay-option__icon">{{item.icon}}</text>
+          <text class="pay-option__label">{{item.label}}</text>
+        </view>
+        <radio value="{{item.value}}" checked="{{payType === item.value}}" color="#FF8C94"/>
+      </label>
+    </radio-group>
+  </view>
+
+  <!-- 4. 团购券码输入 -->
+  <view wx:if="{{payType === 'groupon'}}" class="info-card">
+    <view class="card-header">
+      <text class="card-title">团购券码</text>
+    </view>
+    <input
+      class="coupon-input"
+      placeholder="请输入抖音团购券码"
+      value="{{couponCode}}"
+      bindinput="onCouponInput"
+      maxlength="50"
+    />
+  </view>
+</view>
+
+<!-- 5. 底部提交按钮 -->
+<view class="bottom-bar">
+  <button
+    class="btn-submit btn-{{payType}}"
+    bindtap="submit"
+    disabled="{{submitting}}"
+  >
+    {{submitting ? '提交中...' : (payType === 'wechat' ? '确认支付' : '提交核销')}}
+  </button>
+</view>

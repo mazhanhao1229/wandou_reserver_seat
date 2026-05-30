@@ -1,0 +1,132 @@
+/* 全局样式 - YueYu拼豆 温暖可爱风 */
+page {
+  --primary: #FF8C94;
+  --primary-light: #FFB3B8;
+  --primary-dark: #E8757D;
+  --bg-cream: #FFF8F0;
+  --bg-card: #FFFFFF;
+  --accent-yellow: #FFD93D;
+  --text-primary: #4A3728;
+  --text-secondary: #8B7E74;
+  --text-light: #B5A99D;
+  --seat-available: #7ECB76;
+  --seat-occupied: #C0C0C0;
+  --seat-selected: #FF8C42;
+  --shadow-soft: 0 4rpx 20rpx rgba(74, 55, 40, 0.08);
+  --shadow-card: 0 8rpx 32rpx rgba(74, 55, 40, 0.10);
+  --radius-sm: 16rpx;
+  --radius-md: 24rpx;
+  --radius-lg: 32rpx;
+
+  background-color: var(--bg-cream);
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  font-size: 28rpx;
+  color: var(--text-primary);
+  box-sizing: border-box;
+}
+
+/* 通用圆角卡片 */
+.card {
+  background: var(--bg-card);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  padding: 32rpx;
+  margin: 24rpx;
+}
+
+/* 通用按钮 - 主色调 */
+.btn-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: #FFFFFF;
+  font-size: 32rpx;
+  font-weight: 600;
+  border-radius: 48rpx;
+  padding: 28rpx 0;
+  border: none;
+  box-shadow: 0 8rpx 24rpx rgba(255, 140, 148, 0.35);
+}
+
+.btn-primary:active {
+  transform: scale(0.96);
+  opacity: 0.9;
+}
+
+/* 通用按钮 - 次要 */
+.btn-secondary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-cream);
+  color: var(--text-primary);
+  font-size: 28rpx;
+  border-radius: 48rpx;
+  padding: 24rpx 0;
+  border: 2rpx solid var(--primary-light);
+}
+
+/* 页面容器 */
+.page-container {
+  min-height: 100vh;
+  padding-bottom: 40rpx;
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 120rpx 0;
+  color: var(--text-light);
+}
+
+.empty-state .empty-icon {
+  font-size: 80rpx;
+  margin-bottom: 24rpx;
+}
+
+.empty-state .empty-text {
+  font-size: 28rpx;
+}
+
+/* 加载中 */
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 80rpx 0;
+}
+
+/* 文本层级 */
+.text-title {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.text-subtitle {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.text-body {
+  font-size: 26rpx;
+  color: var(--text-primary);
+}
+
+button {
+  background: initial;
+}
+
+button:focus {
+  outline: 0;
+}
+
+button::after {
+  border: none;
+}

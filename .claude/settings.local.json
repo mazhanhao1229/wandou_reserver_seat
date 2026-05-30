@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__ide__executeCode",
+      "Bash(python -c \"from PIL import Image; print\\('Pillow available'\\)\")",
+      "Bash(pip install *)",
+      "Bash(xxd \"images/lunbo/lunbo1.jpg\")",
+      "Bash(mv lunbo1.jpg lunbo1.jfif)",
+      "Bash(mv lunbo2.jpg lunbo2.jfif)",
+      "Bash(mv lunbo3.jpg lunbo3.jfif)",
+      "Bash(mv lunbo1.jfif lunbo1.jpg)",
+      "Bash(mv lunbo2.jfif lunbo2.jpg)",
+      "Bash(mv lunbo3.jfif lunbo3.jpg)",
+      "Bash(python3 -c \"from PIL import Image; print\\('PIL available'\\)\")",
+      "Bash(python -c \"from PIL import Image; print\\('PIL available'\\)\")",
+      "Bash(python3 *)",
+      "Bash(python *)"
+    ]
+  }
+}

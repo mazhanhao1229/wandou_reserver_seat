@@ -1,0 +1,63 @@
+<view class="page-container">
+
+  <!-- 首页图 -->
+  <view class="home-img-wrap">
+    <image class="home-img" src="/images/home_banner.jpg" mode="widthFix"></image>
+  </view>
+
+  <!-- 门店信息 -->
+  <view class="info-section">
+    <view class="info-card">
+      <text class="info-icon">🏠</text>
+      <view class="info-content">
+        <text class="info-label">门店地址</text>
+        <text class="info-value" bindtap="navigateToAddress">{{storeInfo.address}}</text>
+      </view>
+      <text class="info-arrow">›</text>
+    </view>
+    
+    <view class="info-card" bindtap="onBusinessHoursClick">
+      <text class="info-icon">🕐</text>
+      <view class="info-content">
+        <text class="info-label">营业时间</text>
+        <text class="info-value">{{storeInfo.businessHours}}</text>
+      </view>
+      <text class="info-arrow">›</text>
+    </view>
+    
+    <view class="info-card" bindtap="callStore">
+      <text class="info-icon">📞</text>
+      <view class="info-content">
+        <text class="info-label">联系电话</text>
+        <text class="info-value">{{storeInfo.phone}}</text>
+      </view>
+      <text class="info-arrow">›</text>
+    </view>
+  </view>
+
+</view>
+
+<!-- 登录弹窗 -->
+<view wx:if="{{showLoginModal}}" class="login-modal-overlay" catchtap="closeLoginModal">
+  <view class="login-modal" catchtap="">
+    <view class="login-modal__header">
+      <text class="login-modal__title">欢迎光临</text>
+      <text class="login-modal__subtitle">登录后可预约座位、查看订单</text>
+    </view>
+    <view class="login-modal__body">
+      <view class="login-avatar">🧸</view>
+    </view>
+    <view class="login-modal__footer">
+      <button class="btn-login" bindtap="login">微信一键登录</button>
+      <view class="btn-skip" bindtap="closeLoginModal">暂不登录，先看看</view>
+    </view>
+  </view>
+</view>
+
+<!-- 底部预约按钮 -->
+<view class="bottom-bar">
+  <button class="btn-book" bindtap="goToBooking">
+    <text class="btn-book__icon">✓</text>
+    <text class="btn-book__text">立即预约</text>
+  </button>
+</view>

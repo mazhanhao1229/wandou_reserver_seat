@@ -1,0 +1,61 @@
+<view class="page-container">
+  <!-- 未登录：密码输入 -->
+  <view wx:if="{{!isLoggedIn}}" class="login-box">
+    <text class="login-title">券码核销管理</text>
+    <text class="login-subtitle">请输入6位管理密码</text>
+    <input
+      class="login-input"
+      type="number"
+      password
+      maxlength="6"
+      placeholder="管理密码"
+      value="{{password}}"
+      bindinput="onPasswordInput"
+    />
+    <button class="btn-login" bindtap="login">验证进入</button>
+  </view>
+
+  <!-- 已登录：核销列表 -->
+  <block wx:else>
+    <view class="page-header">
+      <text class="page-title">券码核销管理</text>
+    </view>
+
+    <scroll-view class="date-bar" scroll-x="true">
+      <view
+        wx:for="{{dateList}}"
+        wx:key="value"
+        class="date-item {{item.value === selectedDate ? 'date-item--active' : ''}}"
+        bindtap="selectDate"
+        data-date="{{item.value}}"
+      >{{item.label}}</view>
+    </scroll-view>
+
+    <view wx:if="{{loading}}" class="state-tip">加载中...</view>
+
+    <view wx:elif="{{reservations.length === 0}}" class="state-tip">
+      <text class="state-text">今日无待核销记录</text>
+    </view>
+
+    <view wx:else class="list">
+      <view wx:for="{{reservations}}" wx:key="reservationId" class="card">
+        <view class="card-row">
+          <text class="card-seat">{{item.seatDisplay}}</text>
+          <text class="card-status">待核销</text>
+        </view>
+        <view class="card-meta">
+          <text>📅 {{item.date}}</text>
+        </view>
+        <view class="card-meta">
+          <text>🎫 券码：{{item.couponCode}}</text>
+        </view>
+        <view class="card-meta" wx:if="{{item.phone}}">
+          <text>📞 {{item.phone}}</text>
+        </view>
+        <view class="card-actions">
+          <view class="btn-verify" bindtap="verifyCoupon" data-id="{{item.reservationId}}">确认核销</view>
+        </view>
+      </view>
+    </view>
+  </block>
+</view>

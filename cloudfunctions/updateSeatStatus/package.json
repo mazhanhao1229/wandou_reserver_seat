@@ -1,0 +1,9 @@
+{
+  "name": "updateSeatStatus",
+  "version": "1.0.0",
+  "description": "商家模式批量更新座位占用状态",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}
